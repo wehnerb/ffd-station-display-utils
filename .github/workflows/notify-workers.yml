@@ -1,6 +1,6 @@
 # ============================================================
 # notify-workers.yml
-# Fires a repository_dispatch event to all nine Worker repos
+# Fires a repository_dispatch event to all ten Worker repos
 # whenever utils files or VERSION change on the staging branch.
 # Each Worker repo's sync-utils.yml workflow receives the event
 # and opens a PR against its own staging branch.
@@ -42,6 +42,7 @@ jobs:
             "wehnerb/slide-timing-proxy"
             "wehnerb/station-image-proxy"
             "wehnerb/newsletter-slides-display"
+            "wehnerb/status-dashboard"
           )
           for REPO in "${REPOS[@]}"; do
             echo "Notifying $REPO..."
