@@ -3,11 +3,12 @@
 # Fires a repository_dispatch event to all ten Worker repos
 # whenever utils files or VERSION change on the staging branch.
 # Each Worker repo's sync-utils.yml workflow receives the event
-# and opens a PR against its own staging branch.
+# and opens a PR against its own staging branch. (status-dashboard has
+# no staging branch; its sync-utils.yml opens the PR against main.)
 #
 # Required secret: WORKER_REPO_DISPATCH_TOKEN
 #   A fine-grained PAT with actions: write and contents: write
-#   permission on all nine Worker repos.
+#   permission on all ten Worker repos.
 #   Set in this repo's Settings > Secrets.
 # ============================================================
 name: Notify worker repos of updated utils
